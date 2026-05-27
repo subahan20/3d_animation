@@ -164,9 +164,7 @@ export default function UI({ onOpenEnquiry }) {
         className="ui-overlay"
         style={{
           position: 'absolute',
-          top: 0,
-          left: 0,
-          width: '100%',
+          inset: 0,
           zIndex: 20,
           pointerEvents: 'none', // Allow clicking through to ThreeJS/Hotspots
           padding: 0,
@@ -263,7 +261,27 @@ export default function UI({ onOpenEnquiry }) {
             ))}
           </nav>
         </header>
-      </div>
+
+        {/* Dynamic Architectural Room Labels */}
+        <div 
+          ref={roomLabelRef} 
+          style={{
+            position: 'absolute',
+            left: '4.5rem',
+            bottom: '4.5rem',
+            fontFamily: 'var(--font-mono)',
+            fontSize: '0.75rem',
+            letterSpacing: '0.15em',
+            color: 'var(--color-travertine)',
+            opacity: 0.6,
+            textTransform: 'uppercase',
+            pointerEvents: 'none'
+          }}
+        />
+
+
+        </div>
+
     </>
   )
 }

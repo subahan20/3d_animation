@@ -15,8 +15,8 @@ export default function ScrollDriver() {
       // Prevent browser default native scroll jumps
       e.preventDefault()
 
-      // Extremely dampened factor (0.00015 makes it very slow, fluid, and cinematic)
-      const speedFactor = 0.00015
+      // Reduced factor for ultra-smooth cinematic scrolling
+      const speedFactor = 0.00008
       const delta = e.deltaY * speedFactor
 
       // Increment raw scroll, keeping it bounded between [0 to 1]
@@ -34,7 +34,7 @@ export default function ScrollDriver() {
       const deltaY = touchStartY - touchY
       touchStartY = touchY
 
-      const mobileSpeedFactor = 0.0006
+      const mobileSpeedFactor = 0.0003
       scroll.raw = Math.max(0, Math.min(1, scroll.raw + deltaY * mobileSpeedFactor))
     }
 
